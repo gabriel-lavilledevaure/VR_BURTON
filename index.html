@@ -12,16 +12,17 @@
 
   <a-scene background="color: #1C2B46" fog="type: exponential; color: #1C2B46; density: 0.2">
 
-    <!-- CHARGEMENT DES MODELES GLsB -->
+    <!-- CHARGEMENT DES MODELES GLB -->
 
     <a-assets timeout="10000">
+
       <a-asset-item id="cam-glb" src="./models/camera-video.glb"></a-asset-item>
       <a-asset-item id="fauteuil-glb" src="./models/fauteuil.glb"></a-asset-item>
       <a-asset-item id="popcorn-glb" src="./models/popcorn.glb"></a-asset-item>
     </a-assets>
 
 
-    <!-- CAMERA DU VISITEUR -->s
+    <!-- CAMERA DU VISITEUR -->
 
     <a-camera position="0 1.6 2"></a-camera>
 
@@ -148,11 +149,10 @@
 
     <!-- ECRAN BLANC FLOTTANT -->
 
-    <!-- ECRAN DE PROJECTION -->
+    <a-box id="ecran" position="0 2.5 -10.5" width="8" height="4.5" depth="0.05"
+      material="shader: flat; color: #FFFFFF">
+    </a-box>
 
-    <a-plane id="ecran" position="0 2.5 -10.5" width="8" height="4.5" material="shader: flat; src: #projection">
-    </a-plane>
-    z
 
     <!-- POPCORN -->
 
