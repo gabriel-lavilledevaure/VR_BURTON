@@ -15,13 +15,14 @@
     <!-- CHARGEMENT DES MODELES GLB -->
 
     <a-assets timeout="10000">
+      <img id="projection" src="./public/cyp.jpeg">
       <a-asset-item id="cam-glb" src="./models/camera-video.glb"></a-asset-item>
       <a-asset-item id="fauteuil-glb" src="./models/fauteuil.glb"></a-asset-item>
       <a-asset-item id="popcorn-glb" src="./models/popcorn.glb"></a-asset-item>
     </a-assets>
 
 
-    <!-- CAMERA DU VISITEUR -->
+    <!-- CAMERA DU VISITEUR -->s
 
     <a-camera position="0 1.6 2"></a-camera>
 
@@ -148,10 +149,11 @@
 
     <!-- ECRAN BLANC FLOTTANT -->
 
-    <a-box id="ecran" position="0 2.5 -10.5" width="8" height="4.5" depth="0.05"
-      material="shader: flat; color: #FFFFFF">
-    </a-box>
+    <!-- ECRAN DE PROJECTION -->
 
+    <a-plane id="ecran" position="0 2.5 -10.5" width="8" height="4.5" material="shader: flat; src: #projection">
+    </a-plane>
+    z
 
     <!-- POPCORN -->
 
