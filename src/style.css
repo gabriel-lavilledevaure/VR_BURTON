@@ -4,3 +4,23 @@ body {
   height: 100%;
   background: #0c0d10;
 }
+
+/* Petit bouton d'entrée, masqué dès que l'audio est autorisé. */
+#btn-son {
+  position: fixed;
+  z-index: 9999;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px 22px;
+  border: 1px solid #aebfe0;
+  background: #101b2c;
+  color: #e8f2ff;
+  font: 14px monospace;
+  cursor: pointer;
+}
+
+#btn-son:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}

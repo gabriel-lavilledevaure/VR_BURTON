@@ -10,6 +10,10 @@
 
 <body>
 
+  <!-- Un clic est nécessaire pour autoriser l'audio dans le navigateur. -->
+  <!-- test -->
+  <button id="btn-son" type="button" disabled>Chargement du cinéma…</button>
+
   <a-scene background="color: #1C2B46" fog="type: exponential; color: #1C2B46; density: 0.2">
 
     <!-- CHARGEMENT DES RESSOURCES -->
@@ -18,6 +22,8 @@
       <a-asset-item id="fauteuil-glb" src="/src/models/fauteuil.glb"></a-asset-item>
       <a-asset-item id="popcorn-glb" src="/src/models/popcorn.glb"></a-asset-item>
       <img id="halo-texture" src="/src/textures/halo-ecran.svg?no-inline" alt="">
+
+      <audio id="son-projecteur" src="/sounds/projecteur.mp3" preload="auto"></audio>
 
       <!-- Matériau commun aux quatre faces du faisceau -->
       <a-mixin id="materiau-faisceau"
@@ -32,7 +38,8 @@
 
     <!-- PROJECTEUR -->
 
-    <a-gltf-model src="#cam-glb" position="0 1.2 3.5" scale="0.18 0.18 0.18">
+    <a-gltf-model id="projecteur" src="#cam-glb" position="0 1.2 3.5" scale="0.18 0.18 0.18"
+      sound="src: #son-projecteur; autoplay: false; loop: true; positional: true; volume: 0.7; distanceModel: linear; refDistance: 0.6; maxDistance: 3; rolloffFactor: 1">
     </a-gltf-model>
 
 
@@ -40,8 +47,7 @@
     <a-light type="ambient" color="#C6D5F5" intensity="1.2"></a-light>
 
     <!-- Spot dirigé vers l'écran -->
-    <a-light type="spot" position="0 1.2 2.96" target="#ecran"
-      color="#DCEBFF" intensity="8" distance="18" decay="1"
+    <a-light type="spot" position="0 1.2 2.96" target="#ecran" color="#DCEBFF" intensity="8" distance="18" decay="1"
       angle="19" penumbra="0.5"></a-light>
 
     <!-- FAISCEAU PYRAMIDAL : 4 triangles entre l'objectif et les coins de l'écran -->
@@ -193,8 +199,7 @@
     </a-plane>
 
     <!-- La lumière de l'écran éclaire les fauteuils proches et le sol -->
-    <a-light type="point" position="0 2.3 -9.8"
-      color="#C4DEFF" intensity="9" distance="7" decay="1.5"></a-light>
+    <a-light type="point" position="0 2.3 -9.8" color="#C4DEFF" intensity="9" distance="7" decay="1.5"></a-light>
 
     <!-- POPCORN -->
 
