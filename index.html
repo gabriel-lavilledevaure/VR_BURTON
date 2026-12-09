@@ -12,14 +12,7 @@
 
   <a-scene background="color: #1C2B46" fog="type: exponential; color: #1C2B46; density: 0.2">
 
-    <!-- CHARGEMENT DES MODELES GLB -->
-    q
-    <a-assets timeout="10000">
-      <a-asset-item id="cam-glb" src="./src/models/camera-video.glb"></a-asset-item>
-      <a-asset-item id="fauteuil-glb" src="./src/models/fauteuil.glb"></a-asset-item>
-      <a-asset-item id="popcorn-glb" src="./src/models/popcorn.glb"></a-asset-item>
-    </a-assets>
-
+    <!-- Les modèles GLB sont importés dans src/main.js. -->
 
     <!-- CAMERA DU VISITEUR -->
 
@@ -28,7 +21,7 @@
 
     <!-- PROJECTEUR -->
 
-    <a-gltf-model src="#cam-glb" position="0 1.2 3.5" scale="0.18 0.18 0.18">
+    <a-gltf-model data-modele="camera" position="0 1.2 3.5" scale="0.18 0.18 0.18">
     </a-gltf-model>
 
 
@@ -36,17 +29,17 @@
 
     <a-entity position="0.07 0.735 -0.855">
 
-      <a-gltf-model src="#fauteuil-glb" position="-3.82 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="-3.12 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="-2.42 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="-1.72 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="-1.02 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="-3.82 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="-3.12 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="-2.42 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="-1.72 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="-1.02 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
 
-      <a-gltf-model src="#fauteuil-glb" position="1.02 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="1.72 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="2.42 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="3.12 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="3.82 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="1.02 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="1.72 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="2.42 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="3.12 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="3.82 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
 
     </a-entity>
 
@@ -55,17 +48,17 @@
 
     <a-entity position="0.07 0.735 -2.105">
 
-      <a-gltf-model src="#fauteuil-glb" position="-3.82 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="-3.12 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="-2.42 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="-1.72 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="-1.02 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="-3.82 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="-3.12 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="-2.42 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="-1.72 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="-1.02 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
 
-      <a-gltf-model src="#fauteuil-glb" position="1.02 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="1.72 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="2.42 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="3.12 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="3.82 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="1.02 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="1.72 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="2.42 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="3.12 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="3.82 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
 
     </a-entity>
 
@@ -73,17 +66,17 @@
 
     <a-entity position="0.07 0.735 -3.355">
 
-      <a-gltf-model src="#fauteuil-glb" position="-3.82 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="-3.12 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="-2.42 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="-1.72 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="-1.02 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="-3.82 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="-3.12 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="-2.42 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="-1.72 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="-1.02 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
 
-      <a-gltf-model src="#fauteuil-glb" position="1.02 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="1.72 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="2.42 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="3.12 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="3.82 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="1.02 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="1.72 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="2.42 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="3.12 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="3.82 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
 
     </a-entity>
 
@@ -92,17 +85,17 @@
 
     <a-entity position="0.07 0.735 -4.605">
 
-      <a-gltf-model src="#fauteuil-glb" position="-3.82 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="-3.12 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="-2.42 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="-1.72 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="-1.02 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="-3.82 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="-3.12 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="-2.42 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="-1.72 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="-1.02 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
 
-      <a-gltf-model src="#fauteuil-glb" position="1.02 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="1.72 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="2.42 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="3.12 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="3.82 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="1.02 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="1.72 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="2.42 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="3.12 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="3.82 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
 
     </a-entity>
 
@@ -111,17 +104,17 @@
 
     <a-entity position="0.07 0.735 -5.855">
 
-      <a-gltf-model src="#fauteuil-glb" position="-3.82 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="-3.12 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="-2.42 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="-1.72 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="-1.02 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="-3.82 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="-3.12 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="-2.42 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="-1.72 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="-1.02 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
 
-      <a-gltf-model src="#fauteuil-glb" position="1.02 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="1.72 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="2.42 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="3.12 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="3.82 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="1.02 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="1.72 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="2.42 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="3.12 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="3.82 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
 
     </a-entity>
 
@@ -130,17 +123,17 @@
 
     <a-entity position="0.07 0.735 -7.105">
 
-      <a-gltf-model src="#fauteuil-glb" position="-3.82 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="-3.12 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="-2.42 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="-1.72 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="-1.02 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="-3.82 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="-3.12 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="-2.42 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="-1.72 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="-1.02 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
 
-      <a-gltf-model src="#fauteuil-glb" position="1.02 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="1.72 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="2.42 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="3.12 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
-      <a-gltf-model src="#fauteuil-glb" position="3.82 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="1.02 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="1.72 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="2.42 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="3.12 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
+      <a-gltf-model data-modele="fauteuil" position="3.82 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
 
     </a-entity>
 
@@ -154,7 +147,7 @@
 
     <!-- POPCORN -->
 
-    <a-gltf-model src="#popcorn-glb" position="1.1 0.182 -7.65" scale="0.16 0.16 0.16">
+    <a-gltf-model data-modele="popcorn" position="1.1 0.182 -7.65" scale="0.16 0.16 0.16">
     </a-gltf-model>
 
 
