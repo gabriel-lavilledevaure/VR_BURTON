@@ -10,30 +10,31 @@
 
 <body>
 
-  <!-- Un clic est nécessaire pour autoriser l'audio dans le navigateur. -->
-  <!-- test -->
   <button id="btn-son" type="button" disabled>Chargement du cinéma…</button>
 
   <a-scene background="color: #1C2B46" fog="type: exponential; color: #1C2B46; density: 0.2">
 
     <!-- CHARGEMENT DES RESSOURCES -->
+
     <a-assets timeout="10000">
       <a-asset-item id="cam-glb" src="/src/models/camera-video.glb"></a-asset-item>
       <a-asset-item id="fauteuil-glb" src="/src/models/fauteuil.glb"></a-asset-item>
       <a-asset-item id="popcorn-glb" src="/src/models/popcorn.glb"></a-asset-item>
+
       <img id="halo-texture" src="/src/textures/halo-ecran.svg?no-inline" alt="">
 
       <audio id="son-projecteur" src="/sounds/projecteur.mp3" preload="auto"></audio>
 
-      <!-- Matériau commun aux quatre faces du faisceau -->
       <a-mixin id="materiau-faisceau"
-        material="shader: flat; color: #B9D7FF; opacity: 0.075; transparent: true; side: double; depthWrite: false; fog: false">
+        material="shader: flat; color: #B9D7FF; opacity: 0.075; transparent: true; side: double; depthWrite: false; fog: false"
+        animation="property: material.opacity; from: 0.075; to: 0.06; dur: 700; dir: alternate; loop: true; easing: easeInOutSine">
       </a-mixin>
     </a-assets>
 
+
     <!-- CAMERA DU VISITEUR -->
 
-    <a-camera position="0 1.6 2"></a-camera>
+    <a-camera position="0 3 2"></a-camera>
 
 
     <!-- PROJECTEUR -->
@@ -43,35 +44,60 @@
     </a-gltf-model>
 
 
+    <!-- SUPPORT FIXE DU PROJECTEUR -->
+
+    <a-cylinder position="0 0.51 3.5" radius="0.055" height="1.02" color="#424B60">
+    </a-cylinder>
+
+    <!-- Socle du support -->
+
+    <a-cylinder position="0 0.025 3.5" radius="0.20" height="0.05" color="#303B50">
+    </a-cylinder>
+
+
     <!-- LUMIERES : chapitre 4 du support de cours -->
+
     <a-light type="ambient" color="#C6D5F5" intensity="1.2"></a-light>
 
-    <!-- Spot dirigé vers l'écran -->
-    <a-light type="spot" position="0 1.2 2.96" target="#ecran" color="#DCEBFF" intensity="8" distance="18" decay="1"
-      angle="19" penumbra="0.5"></a-light>
 
-    <!-- FAISCEAU PYRAMIDAL : 4 triangles entre l'objectif et les coins de l'écran -->
+    <!-- SPOT DIRIGE VERS L'ECRAN -->
+
+    <a-light type="spot" position="0 1.2 2.96" target="#ecran" color="#DCEBFF" intensity="8" distance="18" decay="1"
+      angle="19" penumbra="0.5"
+      animation="property: light.intensity; from: 8; to: 7.1; dur: 700; dir: alternate; loop: true; easing: easeInOutSine">
+    </a-light>
+
+
+    <!-- FAISCEAU PYRAMIDAL -->
+
     <a-entity id="faisceau">
-      <!-- Haut : coin supérieur gauche et droit -->
+
+      <!-- Haut -->
+
       <a-entity mixin="materiau-faisceau"
         geometry="primitive: triangle; vertexA: 0 1.2 2.96; vertexB: -4 4.75 -10.475; vertexC: 4 4.75 -10.475">
       </a-entity>
 
       <!-- Droite -->
+
       <a-entity mixin="materiau-faisceau"
         geometry="primitive: triangle; vertexA: 0 1.2 2.96; vertexB: 4 4.75 -10.475; vertexC: 4 0.25 -10.475">
       </a-entity>
 
       <!-- Bas -->
+
       <a-entity mixin="materiau-faisceau"
         geometry="primitive: triangle; vertexA: 0 1.2 2.96; vertexB: 4 0.25 -10.475; vertexC: -4 0.25 -10.475">
       </a-entity>
 
       <!-- Gauche -->
+
       <a-entity mixin="materiau-faisceau"
         geometry="primitive: triangle; vertexA: 0 1.2 2.96; vertexB: -4 0.25 -10.475; vertexC: -4 4.75 -10.475">
       </a-entity>
+
     </a-entity>
+
 
     <!-- RANGEE 1 -->
 
@@ -109,6 +135,7 @@
       <a-gltf-model src="#fauteuil-glb" position="3.82 0 0" scale="3 3 3" rotation="0 90 0"></a-gltf-model>
 
     </a-entity>
+
 
     <!-- RANGEE 3 -->
 
@@ -189,21 +216,50 @@
     <!-- ECRAN BLANC FLOTTANT -->
 
     <a-box id="ecran" position="0 2.5 -10.5" width="8" height="4.5" depth="0.05"
-      material="shader: flat; color: #E8F2FF; fog: false">
+      material="shader: flat; color: #E8F2FF; fog: false"
+      animation="property: material.color; from: #E8F2FF; to: #DDE7F5; dur: 700; dir: alternate; loop: true; easing: easeInOutSine">
     </a-box>
 
 
-    <!-- HALO : une texture transparente et douce derrière l'écran -->
+    <!-- HALO DERRIERE L'ECRAN -->
+
     <a-plane id="halo-ecran" position="0 2.5 -10.56" width="12" height="8"
-      material="shader: flat; src: #halo-texture; color: #FFFFFF; opacity: 0.55; transparent: true; side: double; depthWrite: false; fog: false">
+      material="shader: flat; src: #halo-texture; color: #FFFFFF; opacity: 0.55; transparent: true; side: double; depthWrite: false; fog: false"
+      animation="property: material.opacity; from: 0.55; to: 0.46; dur: 700; dir: alternate; loop: true; easing: easeInOutSine">
     </a-plane>
 
-    <!-- La lumière de l'écran éclaire les fauteuils proches et le sol -->
-    <a-light type="point" position="0 2.3 -9.8" color="#C4DEFF" intensity="9" distance="7" decay="1.5"></a-light>
 
-    <!-- POPCORN -->
+    <!-- LUMIERE DIFFUSEE PAR L'ECRAN -->
 
-    <a-gltf-model src="#popcorn-glb" position="1.1 0.182 -7.65" scale="0.16 0.16 0.16">
+    <a-light type="point" position="0 2.3 -9.8" color="#C4DEFF" intensity="9" distance="7" decay="1.5"
+      animation="property: light.intensity; from: 9; to: 8; dur: 700; dir: alternate; loop: true; easing: easeInOutSine">
+    </a-light>
+
+
+    <!-- POPCORN DISPERSE ENTRE LES SIEGES -->
+
+    <a-gltf-model src="#popcorn-glb" position="1.1 0.182 -7.65" scale="0.16 0.16 0.16" rotation="0 25 0">
+    </a-gltf-model>
+
+    <a-gltf-model src="#popcorn-glb" position="-2.35 0.182 -1.48" scale="0.16 0.16 0.16" rotation="0 75 0">
+    </a-gltf-model>
+
+    <a-gltf-model src="#popcorn-glb" position="3.12 0.182 -2.73" scale="0.16 0.16 0.16" rotation="0 120 0">
+    </a-gltf-model>
+
+    <a-gltf-model src="#popcorn-glb" position="-1.05 0.182 -3.98" scale="0.16 0.16 0.16" rotation="0 15 0">
+    </a-gltf-model>
+
+    <a-gltf-model src="#popcorn-glb" position="2.45 0.182 -5.23" scale="0.16 0.16 0.16" rotation="0 210 0">
+    </a-gltf-model>
+
+    <a-gltf-model src="#popcorn-glb" position="-3.72 0.182 -6.48" scale="0.16 0.16 0.16" rotation="0 160 0">
+    </a-gltf-model>
+
+    <a-gltf-model src="#popcorn-glb" position="1.72 0.182 -1.38" scale="0.16 0.16 0.16" rotation="0 45 0">
+    </a-gltf-model>
+
+    <a-gltf-model src="#popcorn-glb" position="-2.82 0.182 -5.12" scale="0.16 0.16 0.16" rotation="0 280 0">
     </a-gltf-model>
 
 
