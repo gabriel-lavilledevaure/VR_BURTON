@@ -13,46 +13,13 @@ document.addEventListener("DOMContentLoaded", function () {
   const anneauFond = document.getElementById("anneau-fond");
   const pointCentral = document.getElementById("point-central");
 
+  // ETAT
+
   let projecteurAllume = false;
   let audioAutorise = false;
-  let salleRouge = false;
-  const bleu = document.getElementById("fond-bleu");
-  const rouge = document.getElementById("fond-rouge");
-
-  const volumeBleu = 0.13;
-  const volumeRouge = 0.22;
-  const dureeFondu = 3000;
-
-  scene.addEventListener(
-    "mutation",
-    function () {
-      salleRouge = true;
-      if (!audioAutorise) return;
-
-      rouge.components.sound.playSound();
-      bleu.setAttribute("animation__volume", {
-        property: "sound.volume",
-        from: volumeBleu,
-        to: 0,
-        dur: dureeFondu,
-        easing: "easeInSine",
-      });
-      rouge.setAttribute("animation__volume", {
-        property: "sound.volume",
-        from: 0,
-        to: volumeRouge,
-        dur: dureeFondu,
-        easing: "easeOutSine",
-      });
-    },
-    { once: true }
-  );
-
-  bleu.addEventListener("animationcomplete__volume", function () {
-    bleu.components.sound.stopSound();
-  });
 
   // SON
+
   function preparerSon() {
     bouton.disabled = false;
     bouton.textContent = "Entrer dans le cinéma · activer le son";
@@ -75,14 +42,6 @@ document.addEventListener("DOMContentLoaded", function () {
       if (audioAutorise) return;
       audioAutorise = true;
 
-      const fond = salleRouge ? rouge : bleu;
-      fond.setAttribute(
-        "sound",
-        "volume",
-        salleRouge ? volumeRouge : volumeBleu
-      );
-      fond.components.sound.playSound();
-
       if (projecteurAllume) {
         projecteur.components.sound.playSound();
       }
@@ -97,6 +56,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   // RETICULE
+
   reticule.addEventListener("fusing", function () {
     anneauFond.emit("fusing", {}, false);
     pointCentral.emit("fusing", {}, false);
@@ -112,7 +72,8 @@ document.addEventListener("DOMContentLoaded", function () {
     pointCentral.emit("click", {}, false);
   });
 
-  // INTERACTION
+  // INTERACTIONS
+
   interaction.addEventListener("click", function () {
     if (projecteurAllume) return;
 
@@ -124,20 +85,64 @@ document.addEventListener("DOMContentLoaded", function () {
     scene.emit("projecteur-allume", {}, false);
   });
 
+  // PROJECTEUR
+
   function allumerProjecteur() {
     faisceau.setAttribute("visible", true);
     halo.setAttribute("visible", true);
 
     ecran.setAttribute("material", "emissive", "#E8F2FF");
-    ecran.setAttribute("material", "emissiveIntensity", 3);
-    spot.setAttribute("light", "intensity", 8);
-    lumiere.setAttribute("light", "intensity", 9);
-
-    ecran.emit("allumer", {}, false);
-    spot.emit("allumer", {}, false);
+    lancerClignotement();
 
     if (audioAutorise && projecteur.components.sound) {
       projecteur.components.sound.playSound();
     }
+  }
+
+  // CLIGNOTEMENT
+
+  function reglerProjection(intensite) {
+    ecran.setAttribute("material", "emissiveIntensity", 3 * intensite);
+    halo.setAttribute("material", "opacity", 0.65 * intensite);
+    spot.setAttribute("light", "intensity", 8 * intensite);
+    lumiere.setAttribute("light", "intensity", 9 * intensite);
+
+    for (const face of faisceau.children) {
+      face.setAttribute("material", "opacity", 0.05 * intensite);
+    }
+  }
+
+  function lancerClignotement() {
+    let minuterie;
+
+    function allumer() {
+      reglerProjection(1);
+      const variations = 4 + Math.floor(Math.random() * 3);
+      minuterie = setTimeout(() => varier(variations), 350);
+    }
+
+    function varier(restantes) {
+      if (restantes === 0) {
+        reglerProjection(0.025);
+        const coupure = 280 + Math.random() * 220;
+        minuterie = setTimeout(allumer, coupure);
+        return;
+      }
+
+      reglerProjection(0.88 + Math.random() * 0.12);
+      const attente = 220 + Math.random() * 200;
+      minuterie = setTimeout(() => varier(restantes - 1), attente);
+    }
+
+    allumer();
+
+    scene.addEventListener(
+      "mutation",
+      () => {
+        clearTimeout(minuterie);
+        reglerProjection(1);
+      },
+      { once: true }
+    );
   }
 });
