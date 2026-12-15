@@ -101,7 +101,7 @@
 
       <!-- VISITEUR -->
 
-      <a-entity id="rig" position="0 0 -4" rotation="0 180 0">
+      <a-entity id="rig" position="0 0 -4" rotation="0 180 0" controles-quest>
         <a-entity
           id="visiteur"
           camera
@@ -156,6 +156,17 @@
             material="shader: flat; color: #FFFFFF; opacity: 0; transparent: true; depthTest: false; depthWrite: false; fog: false"
           ></a-plane>
         </a-entity>
+
+        <!-- MANETTES -->
+
+        <a-entity
+          id="main-gauche"
+          meta-touch-controls="hand: left; model: false"
+        ></a-entity>
+        <a-entity
+          id="main-droite"
+          meta-touch-controls="hand: right; model: false"
+        ></a-entity>
       </a-entity>
 
       <!-- LUMIERE -->
