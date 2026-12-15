@@ -6,7 +6,7 @@ body {
 }
 
 /* Petit bouton d'entrée, masqué dès que l'audio est autorisé. */
-#btn-son {
+#btn-entrer {
   position: fixed;
   z-index: 9999;
   bottom: 32px;
@@ -18,9 +18,10 @@ body {
   color: #e8f2ff;
   font: 14px monospace;
   cursor: pointer;
+  transition: opacity 1s ease;
 }
 
-#btn-son:disabled {
+#btn-entrer:disabled {
   opacity: 0.65;
   cursor: wait;
 }

@@ -1,4 +1,7 @@
 document.addEventListener("DOMContentLoaded", function () {
+
+  const scene = document.querySelector("a-scene");
+  const bouton = document.getElementById("btn-entrer");
   const interaction = document.getElementById("interaction-projecteur");
   const projecteur = document.getElementById("projecteur");
   const ecran = document.getElementById("ecran");
@@ -7,114 +10,127 @@ document.addEventListener("DOMContentLoaded", function () {
   const spot = document.getElementById("spot-projecteur");
   const lumiere = document.getElementById("lumiere-ecran");
 
-  const chargement = document.getElementById("chargement");
+  const reticule = document.getElementById("reticule");
   const anneauFond = document.getElementById("anneau-fond");
-  const progression = document.getElementById("progression");
   const pointCentral = document.getElementById("point-central");
 
   let projecteurAllume = true;
-  let regardEnCours = false;
+  let audioAutorise = false;
   let interactionEffectuee = false;
-  let enSortie = false;
 
-  projecteur.dataset.allume = "true";
+  // SON : exemple du professeur, section 7.4.
+  // Le bouton conserve son apparence et ne bloque pas la scène.
 
-  // Le curseur A-Frame lance le compte à rebours du regard.
-  interaction.addEventListener("fusing", function () {
-    if (interactionEffectuee) return;
-
-    regardEnCours = true;
-    enSortie = false;
-
-    chargement.setAttribute("visible", true);
-    progression.setAttribute("geometry", "thetaLength", 0);
-
-    // Les animations sont définies dans index.html.
-    chargement.emit("charger", {}, false);
-    anneauFond.emit("charger", {}, false);
-    progression.emit("charger", {}, false);
-    pointCentral.emit("charger", {}, false);
-  });
-
-  // Le clic est émis par A-Frame après 2 secondes de regard.
-  // Un clic souris sur la cible fonctionne aussi pour les tests.
-  interaction.addEventListener("click", function () {
-    if (interactionEffectuee) return;
-
-    interactionEffectuee = true;
-    regardEnCours = false;
-
-    changerEtatProjecteur();
-    masquerChargement();
-  });
-
-  // Le regard quitte la cible : annulation et retour visuel.
-  interaction.addEventListener("mouseleave", function () {
-    interactionEffectuee = false;
-    regardEnCours = false;
-
-    masquerChargement();
-  });
-
-  function masquerChargement() {
-    if (enSortie || !chargement.getAttribute("visible")) return;
-
-    enSortie = true;
-
-    chargement.emit("masquer", {}, false);
-    anneauFond.emit("masquer", {}, false);
-    progression.emit("masquer", {}, false);
-    pointCentral.emit("masquer", {}, false);
+  function preparerSon() {
+    bouton.disabled = false;
+    bouton.textContent = "Entrer dans le cinéma · activer le son";
   }
 
-  // Masquer le réticule uniquement lorsque le fondu est terminé.
-  progression.addEventListener("animationcomplete__sortie", function () {
-    if (!enSortie || regardEnCours) return;
+  if (scene.hasLoaded) {
+    preparerSon();
+  } else {
+    scene.addEventListener("loaded", preparerSon, { once: true });
+  }
 
-    chargement.setAttribute("visible", false);
-    progression.setAttribute("geometry", "thetaLength", 0);
+  bouton.addEventListener("click", async function () {
 
-    enSortie = false;
+    // Réveiller le contexte audio après un clic.
+    if (!scene.audioListener || !projecteur.components.sound) return;
+
+    try {
+      if (scene.audioListener.context.state === "suspended") {
+        await scene.audioListener.context.resume();
+      }
+
+      audioAutorise = true;
+
+      // Lancer le son uniquement si le projecteur est allumé.
+      if (projecteurAllume) {
+        projecteur.components.sound.playSound();
+      }
+
+      // Masquer le bouton en fondu, comme dans le cours.
+      bouton.disabled = true;
+      bouton.style.opacity = "0";
+      setTimeout(() => bouton.remove(), 1000);
+
+    } catch (erreur) {
+      console.warn("Le son n'a pas pu démarrer :", erreur);
+      bouton.textContent = "Réessayer pour activer le son";
+    }
+
   });
 
-  function changerEtatProjecteur() {
-    projecteurAllume = !projecteurAllume;
-    projecteur.dataset.allume = String(projecteurAllume);
 
-    // Faisceau et halo.
+  // RETICULE : section 9.4.
+  // Le curseur reçoit directement les événements A-Frame.
+  // Les deux enfants reçoivent les mêmes événements afin de suivre ses animations.
+
+  reticule.addEventListener("fusing", function () {
+    anneauFond.emit("fusing", {}, false);
+    pointCentral.emit("fusing", {}, false);
+  });
+
+  reticule.addEventListener("mouseleave", function () {
+    anneauFond.emit("mouseleave", {}, false);
+    pointCentral.emit("mouseleave", {}, false);
+  });
+
+  reticule.addEventListener("click", function () {
+    anneauFond.emit("click", {}, false);
+    pointCentral.emit("click", {}, false);
+  });
+
+
+  // INTERACTION : section 9.5.
+  // Le clic est émis par le curseur après 2 secondes de regard.
+  // Un booléen conserve l'état du projecteur d'une interaction à l'autre.
+
+  interaction.addEventListener("click", function () {
+    if (interactionEffectuee) return;
+    interactionEffectuee = true;
+
+    projecteurAllume = !projecteurAllume;
+    changerEtatProjecteur();
+  });
+
+  interaction.addEventListener("mouseleave", function () {
+    interactionEffectuee = false;
+  });
+
+
+  function changerEtatProjecteur() {
+
     faisceau.setAttribute("visible", projecteurAllume);
     halo.setAttribute("visible", projecteurAllume);
 
-    // Activer ou arrêter le scintillement.
+    // Clignotement de l'écran et du spot.
     ecran.setAttribute("animation", "enabled", projecteurAllume);
     spot.setAttribute("animation", "enabled", projecteurAllume);
 
-    // Émission de l'écran.
-    ecran.setAttribute(
-      "material",
-      "emissive",
-      projecteurAllume ? "#E8F2FF" : "#000000"
-    );
+    if (projecteurAllume) {
+      ecran.setAttribute("material", "emissive", "#E8F2FF");
+      ecran.setAttribute("material", "emissiveIntensity", 3);
+      spot.setAttribute("light", "intensity", 8);
+      lumiere.setAttribute("light", "intensity", 9);
+    } else {
+      ecran.setAttribute("material", "emissive", "#000000");
+      ecran.setAttribute("material", "emissiveIntensity", 0);
+      spot.setAttribute("light", "intensity", 0);
+      lumiere.setAttribute("light", "intensity", 0);
+    }
 
-    ecran.setAttribute(
-      "material",
-      "emissiveIntensity",
-      projecteurAllume ? 3 : 0
-    );
-
-    // Lumières du projecteur et de l'écran.
-    spot.setAttribute("light", "intensity", projecteurAllume ? 8 : 0);
-    lumiere.setAttribute("light", "intensity", projecteurAllume ? 9 : 0);
-
-    // Son : ne démarrer qu'après autorisation du navigateur.
+    // Le son se coupe en même temps que l'écran.
     const son = projecteur.components.sound;
 
     if (son) {
       if (!projecteurAllume) {
         son.stopSound();
-      } else if (projecteur.dataset.audioAutorise === "true") {
+      } else if (audioAutorise) {
         son.playSound();
       }
     }
+
   }
+
 });

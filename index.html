@@ -11,14 +11,14 @@
 
 <body>
 
-  <button id="btn-son" type="button" disabled>
+  <button id="btn-entrer" type="button" disabled>
     Chargement du cinéma…
   </button>
 
   <a-scene background="color: #1C2B46" fog="type: exponential; color: #1C2B46; density: 0.09">
 
 
-    <!-- CHARGEMENT DES RESSOURCES -->
+    <!-- CHARGEMENT DES RESSOURCES : sections 5.3 et 7.2 -->
 
     <a-assets timeout="10000">
 
@@ -49,7 +49,7 @@
       </a-mixin>
 
 
-      <!-- FAUTEUILS -->
+      <!-- FAUTEUILS : mixines, section 5.5 -->
 
       <a-mixin id="fauteuil" gltf-model="#fauteuil-glb" scale="3 3 3" rotation="0 90 0">
       </a-mixin>
@@ -63,41 +63,41 @@
     </a-assets>
 
 
-    <!-- CAMERA DU VISITEUR : rig au sol, curseur au regard (chapitres 8 et 9) -->
+    <!-- CAMERA ET RIG : exemple du cours, sections 8.4 et 8.5 -->
 
-    <a-entity id="rig" position="0 0 -4" rotation="0 0 0">
-      <a-camera id="visiteur" position="0 1.6 0">
+    <a-entity id="rig" position="0 0 -4">
+      <a-entity id="visiteur" camera look-controls wasd-controls="fly: false" position="0 1.6 0">
 
-        <a-entity id="reticule" cursor="fuse: true; fuseTimeout: 2000" raycaster="objects: .cible; far: 2">
-        </a-entity>
+        <!-- RETICULE : exemple 9.4 adapte au cercle progressif.
+             Le rayon part des yeux (origin: 0 0 1), meme si le cercle est a -1. -->
+        <a-entity id="reticule" cursor="fuse: true; fuseTimeout: 2000"
+          raycaster="objects: .cible; far: 2; origin: 0 0 1" position="0 0 -1"
+          geometry="primitive: ring; radiusInner: 0.021; radiusOuter: 0.023125; thetaStart: 90; thetaLength: 0; segmentsTheta: 128"
+          material="shader: flat; color: #F0F6FF; opacity: 0; transparent: true; depthTest: false; depthWrite: false; fog: false"
+          animation__attente="property: geometry.thetaLength; from: 0; to: 360; dur: 2000; easing: linear; startEvents: fusing; pauseEvents: mouseleave, click"
+          animation__luminosite="property: material.opacity; from: 0; to: 1; dur: 2000; easing: easeOutQuad; startEvents: fusing; pauseEvents: mouseleave, click"
+          animation__sortie="property: material.opacity; to: 0; dur: 300; easing: easeInOutSine; startEvents: mouseleave, click; pauseEvents: fusing"
+          animation__taille="property: geometry.radiusOuter; from: 0.023125; to: 0.024975; dur: 2000; easing: linear; startEvents: fusing; pauseEvents: mouseleave, click"
+          animation__taille_interieure="property: geometry.radiusInner; from: 0.021; to: 0.02268; dur: 2000; easing: linear; startEvents: fusing; pauseEvents: mouseleave, click">
 
-        <!-- Cercle de chargement : animations natives A-Frame -->
-        <a-entity id="chargement" position="0 0 -1" scale="1.25 1.25 1.25" visible="false"
-          animation__taille="property: scale; from: 1.25 1.25 1.25; to: 1.35 1.35 1.35; dur: 2000; easing: linear; startEvents: charger; pauseEvents: masquer">
-
-          <a-ring id="anneau-fond" radius-inner="0.017" radius-outer="0.018" segments-theta="128"
+          <a-ring id="anneau-fond" position="0 0 -0.002" radius-inner="0.02125" radius-outer="0.0225"
+            segments-theta="128"
             material="shader: flat; color: #E8F2FF; opacity: 0; transparent: true; depthTest: false; depthWrite: false; fog: false"
-            animation__entree="property: material.opacity; from: 0; to: 0.35; dur: 250; easing: easeOutQuad; startEvents: charger; pauseEvents: masquer"
-            animation__sortie="property: material.opacity; to: 0; dur: 300; easing: easeInOutSine; startEvents: masquer; pauseEvents: charger">
+            animation__entree="property: material.opacity; from: 0; to: 0.35; dur: 250; easing: easeOutQuad; startEvents: fusing; pauseEvents: mouseleave, click"
+            animation__sortie="property: material.opacity; to: 0; dur: 300; easing: easeInOutSine; startEvents: mouseleave, click; pauseEvents: fusing"
+            animation__taille="property: scale; from: 1 1 1; to: 1.08 1.08 1.08; dur: 2000; easing: linear; startEvents: fusing; pauseEvents: mouseleave, click">
           </a-ring>
 
-          <a-ring id="progression" position="0 0 0.002" radius-inner="0.0168" radius-outer="0.0185" theta-start="90"
-            theta-length="0" segments-theta="128"
-            material="shader: flat; color: #F0F6FF; opacity: 0; transparent: true; depthTest: false; depthWrite: false; fog: false"
-            animation__progression="property: geometry.thetaLength; from: 0; to: 360; dur: 2000; easing: linear; startEvents: charger; pauseEvents: masquer"
-            animation__luminosite="property: material.opacity; from: 0; to: 1; dur: 2000; easing: easeOutQuad; startEvents: charger; pauseEvents: masquer"
-            animation__sortie="property: material.opacity; to: 0; dur: 300; easing: easeInOutSine; startEvents: masquer; pauseEvents: charger">
-          </a-ring>
-
-          <a-circle id="point-central" radius="0.002" segments="32"
+          <a-circle id="point-central" radius="0.0025" segments="32"
             material="shader: flat; color: #E8F2FF; opacity: 0; transparent: true; depthTest: false; depthWrite: false; fog: false"
-            animation__entree="property: material.opacity; from: 0; to: 0.95; dur: 250; easing: easeOutQuad; startEvents: charger; pauseEvents: masquer"
-            animation__sortie="property: material.opacity; to: 0; dur: 300; easing: easeInOutSine; startEvents: masquer; pauseEvents: charger">
+            animation__entree="property: material.opacity; from: 0; to: 0.95; dur: 250; easing: easeOutQuad; startEvents: fusing; pauseEvents: mouseleave, click"
+            animation__sortie="property: material.opacity; to: 0; dur: 300; easing: easeInOutSine; startEvents: mouseleave, click; pauseEvents: fusing"
+            animation__taille="property: scale; from: 1 1 1; to: 1.08 1.08 1.08; dur: 2000; easing: linear; startEvents: fusing; pauseEvents: mouseleave, click">
           </a-circle>
 
         </a-entity>
 
-      </a-camera>
+      </a-entity>
     </a-entity>
 
 
