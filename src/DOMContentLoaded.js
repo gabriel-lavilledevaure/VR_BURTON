@@ -20,6 +20,58 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // SON
 
+  const musique = document.getElementById("musique-rouge");
+  const envol = document.getElementById("son-envol");
+  let debutMutation = null;
+
+  function lancerMusique() {
+    if (!musique.components.sound.loaded) {
+      musique.addEventListener("sound-loaded", lancerMusique, { once: true });
+      return;
+    }
+    musique.components.sound.playSound();
+    musique.emit("demarrer", {}, false);
+  }
+
+  function sonoriserMutation() {
+    debutMutation = performance.now();
+    if (!audioAutorise) return;
+
+    const effet = envol.components.sound;
+    function jouerEnvol() {
+      const retard = (performance.now() - debutMutation) / 1000;
+      const vitesse = 0.82;
+      const duree = 5 / vitesse;
+      if (retard >= duree) return;
+
+      effet.playSound((son) => {
+        son.offset = retard * vitesse;
+        son.setPlaybackRate(vitesse);
+
+        const filtre = son.context.createBiquadFilter();
+        filtre.type = "lowpass";
+        filtre.frequency.value = 3400;
+        filtre.Q.value = -3;
+
+        const fondu = son.context.createGain();
+        const debut = son.context.currentTime;
+        const fin = debut + duree - retard;
+        const sommet = debut + Math.min(1.7, (duree - retard) / 3);
+        fondu.gain.setValueAtTime(0, debut);
+        fondu.gain.linearRampToValueAtTime(1, sommet);
+        fondu.gain.linearRampToValueAtTime(0, fin);
+
+        son.setFilters([filtre, fondu]);
+      });
+    }
+
+    if (effet.loaded) jouerEnvol();
+    else envol.addEventListener("sound-loaded", jouerEnvol, { once: true });
+    lancerMusique();
+  }
+
+  scene.addEventListener("mutation", sonoriserMutation, { once: true });
+
   function preparerSon() {
     bouton.disabled = false;
     bouton.textContent = "Entrer dans le cinéma · activer le son";
@@ -45,6 +97,8 @@ document.addEventListener("DOMContentLoaded", function () {
       if (projecteurAllume) {
         projecteur.components.sound.playSound();
       }
+
+      if (debutMutation !== null) lancerMusique();
 
       bouton.disabled = true;
       bouton.style.opacity = "0";
