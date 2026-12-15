@@ -17,7 +17,7 @@ const hauteurMax = 4.6;
 const hauteurProjection = 1.65;
 const tailles = [1, 0.5, 1.25, 1, 0.7, 1.4, 1, 0.85];
 
-const geants = { 25: 3, 29: 4, 56: 3.5, 60: 3 };
+const geants = { 25: 3, 29: 4, 56: 3.5 };
 
 const dureeFondu = 650;
 
@@ -130,7 +130,8 @@ AFRAME.registerComponent("mutation-antigravite", {
 
   envol() {
     const sieges = this.cinema.querySelectorAll('[mixin="fauteuil"]');
-    sieges.forEach((siege, i) => {
+    sieges.forEach((siege, index) => {
+      const i = index + Math.floor(index / 5);
       const taille = geants[i + 1] || tailles[i % tailles.length];
 
       const depart = siege.getAttribute("position");
