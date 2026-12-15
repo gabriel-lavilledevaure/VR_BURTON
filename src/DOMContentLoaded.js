@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", function () {
-
   const scene = document.querySelector("a-scene");
   const bouton = document.getElementById("btn-entrer");
   const interaction = document.getElementById("interaction-projecteur");
@@ -33,7 +32,6 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   bouton.addEventListener("click", async function () {
-
     // Réveiller le contexte audio après un clic.
     if (!scene.audioListener || !projecteur.components.sound) return;
 
@@ -53,14 +51,11 @@ document.addEventListener("DOMContentLoaded", function () {
       bouton.disabled = true;
       bouton.style.opacity = "0";
       setTimeout(() => bouton.remove(), 1000);
-
     } catch (erreur) {
       console.warn("Le son n'a pas pu démarrer :", erreur);
       bouton.textContent = "Réessayer pour activer le son";
     }
-
   });
-
 
   // RETICULE : section 9.4.
   // Le curseur reçoit directement les événements A-Frame.
@@ -81,7 +76,6 @@ document.addEventListener("DOMContentLoaded", function () {
     pointCentral.emit("click", {}, false);
   });
 
-
   // INTERACTION : section 9.5.
   // Le clic est émis par le curseur après 2 secondes de regard.
   // Un booléen conserve l'état du projecteur d'une interaction à l'autre.
@@ -98,9 +92,7 @@ document.addEventListener("DOMContentLoaded", function () {
     interactionEffectuee = false;
   });
 
-
   function changerEtatProjecteur() {
-
     faisceau.setAttribute("visible", projecteurAllume);
     halo.setAttribute("visible", projecteurAllume);
 
@@ -130,7 +122,5 @@ document.addEventListener("DOMContentLoaded", function () {
         son.playSound();
       }
     }
-
   }
-
 });

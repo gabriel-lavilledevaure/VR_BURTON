@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="684" viewBox="0 0 1024 684">
-  <defs>
-    <filter id="halo" x="-35%" y="-55%" width="170%" height="210%" color-interpolation-filters="sRGB">
-      <feGaussianBlur stdDeviation="58"/>
-    </filter>
-  </defs>
-  <rect x="171" y="150" width="682" height="384" rx="8" fill="#AECFFF" filter="url(#halo)"/>
-</svg>
