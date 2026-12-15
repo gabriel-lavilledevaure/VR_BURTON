@@ -28,6 +28,8 @@
 
       <img id="halo-texture" src="/src/textures/halo-ecran.svg?no-inline" alt="">
 
+      <audio id="son-bleu" src="/sounds/ambiance-bleu.mp3" preload="auto"></audio>
+      <audio id="son-rouge" src="/sounds/ambiance-rouge.mp3" preload="auto"></audio>
       <audio id="son-projecteur" src="/sounds/projecteur.mp3" preload="auto"></audio>
 
 
@@ -62,10 +64,16 @@
 
     </a-assets>
 
+    <!-- Ambiances globales, indépendantes du décor et de la caméra. -->
+    <a-entity id="fond-bleu"
+      sound="src: #son-bleu; positional: false; loop: true; autoplay: false; volume: 0"></a-entity>
+    <a-entity id="fond-rouge"
+      sound="src: #son-rouge; positional: false; loop: true; autoplay: false; volume: 0"></a-entity>
 
-    <!-- CAMERA ET RIG : exemple du cours, sections 8.4 et 8.5 -->
 
-    <a-entity id="rig" position="0 0 -4">
+    <!-- DEPART : au milieu de l'allee, face au projecteur. -->
+
+    <a-entity id="rig" position="0 0 -4" rotation="0 180 0">
       <a-entity id="visiteur" camera look-controls wasd-controls="fly: false" position="0 1.6 0">
 
         <!-- RETICULE : exemple 9.4 adapte au cercle progressif.
@@ -97,13 +105,22 @@
 
         </a-entity>
 
+        <!-- Fondu blanc, directement devant les yeux (compatible VR). -->
+        <a-plane id="fondu-mutation" position="0 0 -0.15" width="2" height="2" visible="false"
+          material="shader: flat; color: #FFFFFF; opacity: 0; transparent: true; depthTest: false; depthWrite: false; fog: false">
+        </a-plane>
       </a-entity>
     </a-entity>
 
+    <!-- Lumiere commune aux deux phases du cinema. -->
+    <a-light id="ambiance" type="ambient" color="#C6D5F5" intensity="0.7"></a-light>
 
-    <!-- PROJECTEUR -->
+    <a-entity id="cinema-initial">
+      <!-- Le projecteur, l'écran et le faisceau restent alignés pendant le repli. -->
+      <a-entity id="projection" position="0 0 0" rotation="0 0 0">
+        <!-- PROJECTEUR -->
 
-    <a-gltf-model id="projecteur" src="#cam-glb" position="0 1.2 3.5" scale="0.18 0.18 0.18" sound="src: #son-projecteur;
+        <a-gltf-model id="projecteur" src="#cam-glb" position="0 1.2 3.5" scale="0.18 0.18 0.18" sound="src: #son-projecteur;
              autoplay: false;
              loop: true;
              positional: true;
@@ -112,218 +129,84 @@
              refDistance: 0.6;
              maxDistance: 3;
              rolloffFactor: 1">
-    </a-gltf-model>
+        </a-gltf-model>
 
 
-    <!-- SUPPORT FIXE DU PROJECTEUR -->
+        <!-- SPOT DU PROJECTEUR -->
 
-    <a-cylinder position="0 0.51 3.5" radius="0.055" height="1.02" color="#424B60">
-    </a-cylinder>
-
-    <a-cylinder position="0 0.025 3.5" radius="0.20" height="0.05" color="#303B50">
-    </a-cylinder>
-
-
-    <!-- ZONE INTERACTIVE DU PROJECTEUR -->
-
-    <a-box id="interaction-projecteur" class="cible" position="0 1.2 3.5" width="0.85" height="0.85" depth="1" material="opacity: 0;
-                transparent: true;
-                depthWrite: false">
-    </a-box>
-
-
-    <!-- LUMIERE AMBIANTE -->
-
-    <a-light type="ambient" color="#C6D5F5" intensity="0.7">
-    </a-light>
-
-
-    <!-- SPOT DU PROJECTEUR -->
-
-    <a-light id="spot-projecteur" type="spot" position="0 1.2 2.96" target="#ecran" color="#DCEBFF" intensity="8"
-      distance="18" decay="1" angle="19" penumbra="0.9" animation="property: light.intensity;
+        <a-light id="spot-projecteur" type="spot" position="0 1.2 2.96" target="#ecran" color="#DCEBFF" intensity="0"
+          distance="18" decay="1" angle="19" penumbra="0.9" animation="property: light.intensity;
                  from: 8;
                  to: 7.1;
+                 startEvents: allumer;
                  dur: 700;
                  dir: alternate;
                  loop: true;
                  easing: easeInOutSine">
-    </a-light>
+        </a-light>
 
 
-    <!-- FAISCEAU RECTANGULAIRE DU PROJECTEUR -->
+        <!-- FAISCEAU RECTANGULAIRE DU PROJECTEUR -->
 
-    <a-entity id="faisceau">
+        <a-entity id="faisceau" visible="false">
 
-      <!-- Haut -->
+          <!-- Haut -->
 
-      <a-entity mixin="materiau-faisceau" geometry="primitive: triangle;
+          <a-entity mixin="materiau-faisceau" geometry="primitive: triangle;
                   vertexA: 0 1.2 2.96;
                   vertexB: -4 4.75 -10.475;
                   vertexC: 4 4.75 -10.475">
-      </a-entity>
+          </a-entity>
 
-      <!-- Droite -->
+          <!-- Droite -->
 
-      <a-entity mixin="materiau-faisceau" geometry="primitive: triangle;
+          <a-entity mixin="materiau-faisceau" geometry="primitive: triangle;
                   vertexA: 0 1.2 2.96;
                   vertexB: 4 4.75 -10.475;
                   vertexC: 4 0.25 -10.475">
-      </a-entity>
+          </a-entity>
 
-      <!-- Bas -->
+          <!-- Bas -->
 
-      <a-entity mixin="materiau-faisceau" geometry="primitive: triangle;
+          <a-entity mixin="materiau-faisceau" geometry="primitive: triangle;
                   vertexA: 0 1.2 2.96;
                   vertexB: 4 0.25 -10.475;
                   vertexC: -4 0.25 -10.475">
-      </a-entity>
+          </a-entity>
 
-      <!-- Gauche -->
+          <!-- Gauche -->
 
-      <a-entity mixin="materiau-faisceau" geometry="primitive: triangle;
+          <a-entity mixin="materiau-faisceau" geometry="primitive: triangle;
                   vertexA: 0 1.2 2.96;
                   vertexB: -4 0.25 -10.475;
                   vertexC: -4 4.75 -10.475">
-      </a-entity>
+          </a-entity>
 
-    </a-entity>
-
-
-    <!-- RANGEE 1 -->
-
-    <a-entity position="0.07 0.735 -0.855">
-
-      <a-entity mixin="fauteuil" position="-3.82 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="-3.12 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="-2.42 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="-1.72 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="-1.02 0 0"></a-entity>
-
-      <a-entity mixin="fauteuil" position="1.02 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="1.72 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="2.42 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="3.12 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="3.82 0 0"></a-entity>
-
-    </a-entity>
+        </a-entity>
 
 
-    <!-- RANGEE 2 -->
+        <!-- ECRAN : noir au depart. Il s'allume avec le projecteur.
+         Sa traversée déclenche la mutation. -->
 
-    <a-entity position="0.07 0.735 -2.105">
-
-      <a-entity mixin="fauteuil" position="-3.82 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="-3.12 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="-2.42 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="-1.72 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="-1.02 0 0"></a-entity>
-
-      <a-entity mixin="fauteuil" position="1.02 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="1.72 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="2.42 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="3.12 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="3.82 0 0"></a-entity>
-
-    </a-entity>
-
-
-    <!-- RANGEE 3 -->
-
-    <a-entity position="0.07 0.735 -3.355">
-
-      <a-entity mixin="fauteuil" position="-3.82 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="-3.12 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="-2.42 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="-1.72 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="-1.02 0 0"></a-entity>
-
-      <a-entity mixin="fauteuil" position="1.02 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="1.72 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="2.42 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="3.12 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="3.82 0 0"></a-entity>
-
-    </a-entity>
-
-
-    <!-- RANGEE 4 -->
-
-    <a-entity position="0.07 0.735 -4.605">
-
-      <a-entity mixin="fauteuil" position="-3.82 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="-3.12 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="-2.42 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="-1.72 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="-1.02 0 0"></a-entity>
-
-      <a-entity mixin="fauteuil" position="1.02 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="1.72 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="2.42 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="3.12 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="3.82 0 0"></a-entity>
-
-    </a-entity>
-
-
-    <!-- RANGEE 5 -->
-
-    <a-entity position="0.07 0.735 -5.855">
-
-      <a-entity mixin="fauteuil" position="-3.82 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="-3.12 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="-2.42 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="-1.72 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="-1.02 0 0"></a-entity>
-
-      <a-entity mixin="fauteuil" position="1.02 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="1.72 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="2.42 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="3.12 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="3.82 0 0"></a-entity>
-
-    </a-entity>
-
-
-    <!-- RANGEE 6 -->
-
-    <a-entity position="0.07 0.735 -7.105">
-
-      <a-entity mixin="fauteuil" position="-3.82 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="-3.12 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="-2.42 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="-1.72 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="-1.02 0 0"></a-entity>
-
-      <a-entity mixin="fauteuil" position="1.02 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="1.72 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="2.42 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="3.12 0 0"></a-entity>
-      <a-entity mixin="fauteuil" position="3.82 0 0"></a-entity>
-
-    </a-entity>
-
-
-    <!-- ECRAN LUMINEUX -->
-
-    <a-box id="ecran" position="0 2.5 -10.5" width="8" height="4.5" depth="0.05" material="shader: standard;
+        <a-box id="ecran" position="0 2.5 -10.5" width="8" height="4.5" depth="0.05" material="shader: standard;
                 color: #000000;
-                emissive: #E8F2FF;
-                emissiveIntensity: 3;
+                emissive: #000000;
+                emissiveIntensity: 0;
                 roughness: 1;
                 fog: true" animation="property: material.emissiveIntensity;
                  from: 3;
                  to: 2.8;
+                 startEvents: allumer;
                  dur: 700;
                  dir: alternate;
                  loop: true;
                  easing: easeInOutSine">
-    </a-box>
+        </a-box>
 
 
-    <!-- HALO LUMINEUX DE L'ECRAN -->
+        <!-- HALO LUMINEUX DE L'ECRAN -->
 
-    <a-plane id="halo-ecran" position="0 2.5 -10.56" width="15" height="10" material="shader: flat;
+        <a-plane id="halo-ecran" visible="false" position="0 2.5 -10.56" width="15" height="10" material="shader: flat;
                 src: #halo-texture;
                 color: #B9D7FF;
                 opacity: 0.65;
@@ -331,38 +214,136 @@
                 depthWrite: false;
                 side: double;
                 fog: true">
-    </a-plane>
+        </a-plane>
 
 
-    <!-- LUMIERE DIFFUSEE PAR L'ECRAN -->
+        <!-- LUMIERE DIFFUSEE PAR L'ECRAN -->
 
-    <a-light id="lumiere-ecran" type="point" position="0 2.3 -9.8" color="#C4DEFF" intensity="9" distance="7"
-      decay="1.5">
-    </a-light>
+        <a-light id="lumiere-ecran" type="point" position="0 2.3 -9.8" color="#C4DEFF" intensity="0" distance="7"
+          decay="1.5">
+        </a-light>
 
 
-    <!-- POPCORNS DISPERSES -->
+        <!-- SUPPORT DU PROJECTEUR -->
 
-    <a-entity mixin="popcorn" position="1.1 0.182 -7.65" rotation="0 25 0"></a-entity>
+        <a-cylinder position="0 0.51 3.5" radius="0.055" height="1.02" color="#424B60">
+        </a-cylinder>
 
-    <a-entity mixin="popcorn" position="-2.35 0.182 -1.48" rotation="0 75 0"></a-entity>
+        <a-cylinder position="0 0.025 3.5" radius="0.20" height="0.05" color="#303B50">
+        </a-cylinder>
 
-    <a-entity mixin="popcorn" position="3.12 0.182 -2.73" rotation="0 120 0"></a-entity>
 
-    <a-entity mixin="popcorn" position="-1.05 0.182 -3.98" rotation="0 15 0"></a-entity>
+      </a-entity>
 
-    <a-entity mixin="popcorn" position="2.45 0.182 -5.23" rotation="0 210 0"></a-entity>
+      <!-- ZONE INTERACTIVE DU PROJECTEUR -->
 
-    <a-entity mixin="popcorn" position="-3.72 0.182 -6.48" rotation="0 160 0"></a-entity>
+      <a-box id="interaction-projecteur" class="cible" position="0 1.2 3.5" width="0.85" height="0.85" depth="1"
+        material="opacity: 0;
+                transparent: true;
+                depthWrite: false">
+      </a-box>
 
-    <a-entity mixin="popcorn" position="1.72 0.182 -1.38" rotation="0 45 0"></a-entity>
 
-    <a-entity mixin="popcorn" position="-2.82 0.182 -5.12" rotation="0 280 0"></a-entity>
+      <!-- Chaque colonne entraîne les colonnes suivantes du côté gauche. -->
+      <a-entity id="gauche-1" position="-0.61 0 0">
+        <a-entity mixin="fauteuil" position="-0.34 0.735 -0.855"></a-entity>
+        <a-entity mixin="fauteuil" position="-0.34 0.735 -2.105"></a-entity>
+        <a-entity mixin="fauteuil" position="-0.34 0.735 -3.355"></a-entity>
+        <a-entity mixin="fauteuil" position="-0.34 0.735 -4.605"></a-entity>
+        <a-entity mixin="fauteuil" position="-0.34 0.735 -5.855"></a-entity>
+        <a-entity mixin="fauteuil" position="-0.34 0.735 -7.105"></a-entity>
+        <a-entity mixin="popcorn" position="-0.44 0.182 -3.98" rotation="0 15 0"></a-entity>
+        <a-entity id="gauche-2" position="-0.70 0 0">
+          <a-entity mixin="fauteuil" position="-0.34 0.735 -0.855"></a-entity>
+          <a-entity mixin="fauteuil" position="-0.34 0.735 -2.105"></a-entity>
+          <a-entity mixin="fauteuil" position="-0.34 0.735 -3.355"></a-entity>
+          <a-entity mixin="fauteuil" position="-0.34 0.735 -4.605"></a-entity>
+          <a-entity mixin="fauteuil" position="-0.34 0.735 -5.855"></a-entity>
+          <a-entity mixin="fauteuil" position="-0.34 0.735 -7.105"></a-entity>
+          <a-entity id="gauche-3" position="-0.70 0 0">
+            <a-entity mixin="fauteuil" position="-0.34 0.735 -0.855"></a-entity>
+            <a-entity mixin="fauteuil" position="-0.34 0.735 -2.105"></a-entity>
+            <a-entity mixin="fauteuil" position="-0.34 0.735 -3.355"></a-entity>
+            <a-entity mixin="fauteuil" position="-0.34 0.735 -4.605"></a-entity>
+            <a-entity mixin="fauteuil" position="-0.34 0.735 -5.855"></a-entity>
+            <a-entity mixin="fauteuil" position="-0.34 0.735 -7.105"></a-entity>
+            <a-entity mixin="popcorn" position="-0.34 0.182 -1.48" rotation="0 75 0"></a-entity>
+            <a-entity id="gauche-4" position="-0.70 0 0">
+              <a-entity mixin="fauteuil" position="-0.34 0.735 -0.855"></a-entity>
+              <a-entity mixin="fauteuil" position="-0.34 0.735 -2.105"></a-entity>
+              <a-entity mixin="fauteuil" position="-0.34 0.735 -3.355"></a-entity>
+              <a-entity mixin="fauteuil" position="-0.34 0.735 -4.605"></a-entity>
+              <a-entity mixin="fauteuil" position="-0.34 0.735 -5.855"></a-entity>
+              <a-entity mixin="fauteuil" position="-0.34 0.735 -7.105"></a-entity>
+              <a-entity mixin="popcorn" position="-0.11 0.182 -5.12" rotation="0 280 0"></a-entity>
+              <a-entity id="gauche-5" position="-0.70 0 0">
+                <a-entity mixin="fauteuil" position="-0.34 0.735 -0.855"></a-entity>
+                <a-entity mixin="fauteuil" position="-0.34 0.735 -2.105"></a-entity>
+                <a-entity mixin="fauteuil" position="-0.34 0.735 -3.355"></a-entity>
+                <a-entity mixin="fauteuil" position="-0.34 0.735 -4.605"></a-entity>
+                <a-entity mixin="fauteuil" position="-0.34 0.735 -5.855"></a-entity>
+                <a-entity mixin="fauteuil" position="-0.34 0.735 -7.105"></a-entity>
+                <a-entity mixin="popcorn" position="-0.31 0.182 -6.48" rotation="0 160 0"></a-entity>
+              </a-entity>
+            </a-entity>
+          </a-entity>
+        </a-entity>
+      </a-entity>
 
+      <!-- Chaque colonne entraîne les colonnes suivantes du côté droite. -->
+      <a-entity id="droite-1" position="0.75 0 0">
+        <a-entity mixin="fauteuil" position="0.34 0.735 -0.855"></a-entity>
+        <a-entity mixin="fauteuil" position="0.34 0.735 -2.105"></a-entity>
+        <a-entity mixin="fauteuil" position="0.34 0.735 -3.355"></a-entity>
+        <a-entity mixin="fauteuil" position="0.34 0.735 -4.605"></a-entity>
+        <a-entity mixin="fauteuil" position="0.34 0.735 -5.855"></a-entity>
+        <a-entity mixin="fauteuil" position="0.34 0.735 -7.105"></a-entity>
+        <a-entity mixin="popcorn" position="0.35 0.182 -7.65" rotation="0 25 0"></a-entity>
+        <a-entity id="droite-2" position="0.70 0 0">
+          <a-entity mixin="fauteuil" position="0.34 0.735 -0.855"></a-entity>
+          <a-entity mixin="fauteuil" position="0.34 0.735 -2.105"></a-entity>
+          <a-entity mixin="fauteuil" position="0.34 0.735 -3.355"></a-entity>
+          <a-entity mixin="fauteuil" position="0.34 0.735 -4.605"></a-entity>
+          <a-entity mixin="fauteuil" position="0.34 0.735 -5.855"></a-entity>
+          <a-entity mixin="fauteuil" position="0.34 0.735 -7.105"></a-entity>
+          <a-entity mixin="popcorn" position="0.27 0.182 -1.38" rotation="0 45 0"></a-entity>
+          <a-entity id="droite-3" position="0.70 0 0">
+            <a-entity mixin="fauteuil" position="0.34 0.735 -0.855"></a-entity>
+            <a-entity mixin="fauteuil" position="0.34 0.735 -2.105"></a-entity>
+            <a-entity mixin="fauteuil" position="0.34 0.735 -3.355"></a-entity>
+            <a-entity mixin="fauteuil" position="0.34 0.735 -4.605"></a-entity>
+            <a-entity mixin="fauteuil" position="0.34 0.735 -5.855"></a-entity>
+            <a-entity mixin="fauteuil" position="0.34 0.735 -7.105"></a-entity>
+            <a-entity mixin="popcorn" position="0.30 0.182 -5.23" rotation="0 210 0"></a-entity>
+            <a-entity id="droite-4" position="0.70 0 0">
+              <a-entity mixin="fauteuil" position="0.34 0.735 -0.855"></a-entity>
+              <a-entity mixin="fauteuil" position="0.34 0.735 -2.105"></a-entity>
+              <a-entity mixin="fauteuil" position="0.34 0.735 -3.355"></a-entity>
+              <a-entity mixin="fauteuil" position="0.34 0.735 -4.605"></a-entity>
+              <a-entity mixin="fauteuil" position="0.34 0.735 -5.855"></a-entity>
+              <a-entity mixin="fauteuil" position="0.34 0.735 -7.105"></a-entity>
+              <a-entity mixin="popcorn" position="0.27 0.182 -2.73" rotation="0 120 0"></a-entity>
+              <a-entity id="droite-5" position="0.70 0 0">
+                <a-entity mixin="fauteuil" position="0.34 0.735 -0.855"></a-entity>
+                <a-entity mixin="fauteuil" position="0.34 0.735 -2.105"></a-entity>
+                <a-entity mixin="fauteuil" position="0.34 0.735 -3.355"></a-entity>
+                <a-entity mixin="fauteuil" position="0.34 0.735 -4.605"></a-entity>
+                <a-entity mixin="fauteuil" position="0.34 0.735 -5.855"></a-entity>
+                <a-entity mixin="fauteuil" position="0.34 0.735 -7.105"></a-entity>
+              </a-entity>
+            </a-entity>
+          </a-entity>
+        </a-entity>
+      </a-entity>
+
+    </a-entity>
+
+    <!-- Passage à sens unique. -->
+    <a-entity mutation-repli></a-entity>
 
     <!-- SOL -->
 
-    <a-plane position="0 0 -15" rotation="-90 0 0" width="100" height="100" color="#090F1E">
+    <a-plane id="sol" position="0 0 -15" rotation="-90 0 0" width="100" height="100" color="#090F1E">
     </a-plane>
 
   </a-scene>

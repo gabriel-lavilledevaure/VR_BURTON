@@ -6,6 +6,8 @@ import { defineConfig } from "vite";
 export default defineConfig({
   base: "/VR_BURTON/", // nom du dépôt GitHub
 
+  build: { rolldownOptions: { input: ["index.html", "carrousel.html"] } },
+
   // Les GLB sont des ressources Vite, conservées dans src/models.
   assetsInclude: ["**/*.glb"],
 
