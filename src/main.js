@@ -26,7 +26,10 @@ bouton.addEventListener("click", async () => {
 
   try {
     await scene.audioListener.context.resume();
-    son.playSound();
+    projecteur.dataset.audioAutorise = "true";
+    if (projecteur.dataset.allume !== "false") {
+      son.playSound();
+    }
     bouton.remove();
   } catch (erreur) {
     console.warn("Le son n'a pas pu démarrer :", erreur);

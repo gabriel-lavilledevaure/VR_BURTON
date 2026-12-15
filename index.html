@@ -63,17 +63,41 @@
     </a-assets>
 
 
-    <!-- CAMERA DU VISITEUR -->
+    <!-- CAMERA DU VISITEUR : rig au sol, curseur au regard (chapitres 8 et 9) -->
 
-    <a-entity position="0 0 -4" rotation="0 0 0">
-
+    <a-entity id="rig" position="0 0 -4" rotation="0 0 0">
       <a-camera id="visiteur" position="0 1.6 0">
 
-        <a-entity cursor="fuse: true; fuseTimeout: 2000" raycaster="objects: .interactif; far: 2">
+        <a-entity id="reticule" cursor="fuse: true; fuseTimeout: 2000" raycaster="objects: .cible; far: 2">
+        </a-entity>
+
+        <!-- Cercle de chargement : animations natives A-Frame -->
+        <a-entity id="chargement" position="0 0 -1" scale="1.25 1.25 1.25" visible="false"
+          animation__taille="property: scale; from: 1.25 1.25 1.25; to: 1.35 1.35 1.35; dur: 2000; easing: linear; startEvents: charger; pauseEvents: masquer">
+
+          <a-ring id="anneau-fond" radius-inner="0.017" radius-outer="0.018" segments-theta="128"
+            material="shader: flat; color: #E8F2FF; opacity: 0; transparent: true; depthTest: false; depthWrite: false; fog: false"
+            animation__entree="property: material.opacity; from: 0; to: 0.35; dur: 250; easing: easeOutQuad; startEvents: charger; pauseEvents: masquer"
+            animation__sortie="property: material.opacity; to: 0; dur: 300; easing: easeInOutSine; startEvents: masquer; pauseEvents: charger">
+          </a-ring>
+
+          <a-ring id="progression" position="0 0 0.002" radius-inner="0.0168" radius-outer="0.0185" theta-start="90"
+            theta-length="0" segments-theta="128"
+            material="shader: flat; color: #F0F6FF; opacity: 0; transparent: true; depthTest: false; depthWrite: false; fog: false"
+            animation__progression="property: geometry.thetaLength; from: 0; to: 360; dur: 2000; easing: linear; startEvents: charger; pauseEvents: masquer"
+            animation__luminosite="property: material.opacity; from: 0; to: 1; dur: 2000; easing: easeOutQuad; startEvents: charger; pauseEvents: masquer"
+            animation__sortie="property: material.opacity; to: 0; dur: 300; easing: easeInOutSine; startEvents: masquer; pauseEvents: charger">
+          </a-ring>
+
+          <a-circle id="point-central" radius="0.002" segments="32"
+            material="shader: flat; color: #E8F2FF; opacity: 0; transparent: true; depthTest: false; depthWrite: false; fog: false"
+            animation__entree="property: material.opacity; from: 0; to: 0.95; dur: 250; easing: easeOutQuad; startEvents: charger; pauseEvents: masquer"
+            animation__sortie="property: material.opacity; to: 0; dur: 300; easing: easeInOutSine; startEvents: masquer; pauseEvents: charger">
+          </a-circle>
+
         </a-entity>
 
       </a-camera>
-
     </a-entity>
 
 
@@ -102,8 +126,7 @@
 
     <!-- ZONE INTERACTIVE DU PROJECTEUR -->
 
-    <a-box id="interaction-projecteur" class="interactif" position="0 1.2 3.5" width="0.85" height="0.85" depth="1"
-      material="opacity: 0;
+    <a-box id="interaction-projecteur" class="cible" position="0 1.2 3.5" width="0.85" height="0.85" depth="1" material="opacity: 0;
                 transparent: true;
                 depthWrite: false">
     </a-box>
